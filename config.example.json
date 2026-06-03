@@ -1,4 +1,6 @@
 {
+  "_comment_method": "Для современных NVR используй 'isapi'. Для старых бюджетных (DS-7104NI-S1 и др.) используй 'rtsp'.",
+
   "host": "192.168.1.100",
   "port": 80,
   "username": "admin",
@@ -10,5 +12,11 @@
   "timezone": "Europe/Moscow",
   "max_results": 100,
   "use_https": false,
-  "skip_tls_verify": false
+  "skip_tls_verify": false,
+
+  "download_method": "isapi",
+
+  "_comment_rtsp": "Параметры ниже используются только при download_method=rtsp",
+  "rtsp_port": 554,
+  "segment_hours": 1
 }
