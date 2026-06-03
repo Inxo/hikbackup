@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.100",
+  "port": 80,
+  "username": "admin",
+  "password": "yourpassword",
+  "channels": [1, 2, 3, 4],
+  "output_dir": "/backup/nvr",
+  "state_file": "/backup/nvr/state.json",
+  "days_back": 1,
+  "timezone": "Europe/Moscow",
+  "max_results": 100,
+  "use_https": false,
+  "skip_tls_verify": false
+}
