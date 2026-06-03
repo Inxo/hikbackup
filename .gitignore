@@ -1,0 +1,4 @@
+/hikbackup
+*.tmp
+state.json
+config.json
