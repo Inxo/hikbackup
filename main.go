@@ -70,9 +70,17 @@ func (cfg *Config) baseURL() string {
 func main() {
 	configPath := flag.String("config", "config.json", "path to config file")
 	dateStr := flag.String("date", "", "download specific date YYYY-MM-DD (default: yesterday)")
+	discover := flag.Bool("discover", false, "scan local network for Hikvision devices (SADP)")
 	flag.Parse()
 
 	log.SetFlags(log.Ldate | log.Ltime)
+
+	if *discover {
+		if err := runDiscover(5 * time.Second); err != nil {
+			log.Fatalf("discover: %v", err)
+		}
+		return
+	}
 
 	cfg, err := loadConfig(*configPath)
 	if err != nil {
